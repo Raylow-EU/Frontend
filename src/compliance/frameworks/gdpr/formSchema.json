@@ -1,0 +1,410 @@
+{
+  "id": "gdpr-form",
+  "version": "1.0.0",
+  "sections": [
+    {
+      "id": "dataMapping",
+      "title": "Data Mapping",
+      "description": "Map all personal data processing activities and data flows within your organization.",
+      "order": 1,
+      "fields": [
+        {
+          "id": "personalDataTypes",
+          "type": "multiselect",
+          "label": "What types of personal data do you process?",
+          "helpText": "Select all types of personal data your organization collects and processes",
+          "required": true,
+          "options": [
+            { "value": "names", "label": "👤 Names and identifiers" },
+            { "value": "contact", "label": "📧 Contact information" },
+            { "value": "financial", "label": "💳 Financial data" },
+            { "value": "health", "label": "🏥 Health data" },
+            { "value": "biometric", "label": "👆 Biometric data" },
+            { "value": "location", "label": "📍 Location data" },
+            { "value": "online", "label": "🌐 Online identifiers" },
+            { "value": "behavioral", "label": "📊 Behavioral data" }
+          ]
+        },
+        {
+          "id": "dataSubjectsCount",
+          "type": "number",
+          "label": "Approximately how many data subjects do you have records for?",
+          "required": true,
+          "min": 0
+        },
+        {
+          "id": "dataFlows",
+          "type": "repeatable-group",
+          "label": "Map your data flows",
+          "helpText": "Document how personal data moves through your organization",
+          "required": true,
+          "fields": [
+            {
+              "id": "sourceSystem",
+              "type": "text",
+              "label": "Source System",
+              "required": true
+            },
+            {
+              "id": "dataType",
+              "type": "select",
+              "label": "Data Type",
+              "required": true,
+              "options": [
+                { "value": "names", "label": "Names and identifiers" },
+                { "value": "contact", "label": "Contact information" },
+                { "value": "financial", "label": "Financial data" },
+                { "value": "health", "label": "Health data" }
+              ]
+            },
+            {
+              "id": "destinationSystem",
+              "type": "text",
+              "label": "Destination System",
+              "required": true
+            },
+            {
+              "id": "purpose",
+              "type": "text",
+              "label": "Purpose of processing",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "thirdPartySharing",
+          "type": "radio",
+          "label": "Do you share personal data with third parties?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "thirdPartyDetails",
+          "type": "textarea",
+          "label": "Please provide details about third party data sharing",
+          "condition": {
+            "field": "thirdPartySharing",
+            "value": "yes"
+          },
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "id": "legalBasis",
+      "title": "Legal Basis",
+      "description": "Identify and document the legal basis for each data processing activity.",
+      "order": 2,
+      "fields": [
+        {
+          "id": "primaryLegalBasis",
+          "type": "multiselect",
+          "label": "What is your primary legal basis for processing personal data?",
+          "helpText": "Select all applicable legal bases under Article 6 GDPR",
+          "required": true,
+          "options": [
+            { "value": "consent", "label": "✋ Consent (Article 6(1)(a))" },
+            { "value": "contract", "label": "📝 Contract (Article 6(1)(b))" },
+            { "value": "legalObligation", "label": "⚖️ Legal obligation (Article 6(1)(c))" },
+            { "value": "vitalInterests", "label": "🚨 Vital interests (Article 6(1)(d))" },
+            { "value": "publicTask", "label": "🏛️ Public task (Article 6(1)(e))" },
+            { "value": "legitimateInterests", "label": "⚖️ Legitimate interests (Article 6(1)(f))" }
+          ]
+        },
+        {
+          "id": "consentMechanism",
+          "type": "textarea",
+          "label": "How do you obtain and record consent?",
+          "condition": {
+            "field": "primaryLegalBasis",
+            "value": "consent"
+          },
+          "required": true,
+          "rows": 3
+        },
+        {
+          "id": "legitimateInterestsAssessment",
+          "type": "radio",
+          "label": "Have you conducted a legitimate interests assessment (LIA)?",
+          "condition": {
+            "field": "primaryLegalBasis",
+            "value": "legitimateInterests"
+          },
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "inProgress", "label": "In Progress" }
+          ]
+        },
+        {
+          "id": "specialCategoryData",
+          "type": "radio",
+          "label": "Do you process special category data (sensitive data)?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "article9Basis",
+          "type": "multiselect",
+          "label": "What is your legal basis for processing special category data?",
+          "helpText": "Select applicable legal bases under Article 9 GDPR",
+          "condition": {
+            "field": "specialCategoryData",
+            "value": "yes"
+          },
+          "required": true,
+          "options": [
+            { "value": "explicitConsent", "label": "Explicit consent (Article 9(2)(a))" },
+            { "value": "employment", "label": "Employment law (Article 9(2)(b))" },
+            { "value": "vitalInterests", "label": "Vital interests (Article 9(2)(c))" },
+            { "value": "publicHealth", "label": "Public health (Article 9(2)(i))" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rightsManagement",
+      "title": "Data Subject Rights",
+      "description": "Implement procedures for handling data subject rights requests.",
+      "order": 3,
+      "fields": [
+        {
+          "id": "requestProcedures",
+          "type": "multiselect",
+          "label": "Which data subject rights can individuals exercise with your organization?",
+          "helpText": "Select all rights you have procedures for",
+          "required": true,
+          "options": [
+            { "value": "access", "label": "🔍 Right of access (Article 15)" },
+            { "value": "rectification", "label": "✏️ Right to rectification (Article 16)" },
+            { "value": "erasure", "label": "🗑️ Right to erasure (Article 17)" },
+            { "value": "restriction", "label": "⏸️ Right to restrict processing (Article 18)" },
+            { "value": "portability", "label": "📦 Right to data portability (Article 20)" },
+            { "value": "objection", "label": "✋ Right to object (Article 21)" }
+          ]
+        },
+        {
+          "id": "responseTimeframes",
+          "type": "select",
+          "label": "What is your standard response time for data subject requests?",
+          "required": true,
+          "options": [
+            { "value": "1month", "label": "Within 1 month (GDPR standard)" },
+            { "value": "2months", "label": "1-2 months (with extension)" },
+            { "value": "3months", "label": "2-3 months (complex cases)" },
+            { "value": "other", "label": "Other timeframe" }
+          ]
+        },
+        {
+          "id": "requestTracking",
+          "type": "radio",
+          "label": "Do you have a system to track and manage data subject requests?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "manual", "label": "Manual process only" }
+          ]
+        },
+        {
+          "id": "identityVerification",
+          "type": "textarea",
+          "label": "How do you verify the identity of individuals making requests?",
+          "required": true,
+          "rows": 3
+        },
+        {
+          "id": "feeStructure",
+          "type": "radio",
+          "label": "Do you charge fees for data subject requests?",
+          "required": true,
+          "options": [
+            { "value": "never", "label": "Never" },
+            { "value": "excessive", "label": "Only for excessive/repetitive requests" },
+            { "value": "always", "label": "Standard fees apply" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Technical & Organizational Measures",
+      "description": "Implement appropriate technical and organizational security measures.",
+      "order": 4,
+      "fields": [
+        {
+          "id": "technicalMeasures",
+          "type": "multiselect",
+          "label": "What technical security measures do you have in place?",
+          "helpText": "Select all applicable technical safeguards",
+          "required": true,
+          "options": [
+            { "value": "encryption", "label": "🔐 Data encryption (at rest and in transit)" },
+            { "value": "accessControls", "label": "🔑 Access controls and authentication" },
+            { "value": "backups", "label": "💾 Regular data backups" },
+            { "value": "firewalls", "label": "🛡️ Firewalls and network security" },
+            { "value": "monitoring", "label": "👁️ Activity monitoring and logging" },
+            { "value": "antivirus", "label": "🦠 Antivirus and malware protection" },
+            { "value": "updates", "label": "🔄 Regular software updates" }
+          ]
+        },
+        {
+          "id": "organizationalMeasures",
+          "type": "multiselect",
+          "label": "What organizational security measures do you have in place?",
+          "helpText": "Select all applicable organizational safeguards",
+          "required": true,
+          "options": [
+            { "value": "policies", "label": "📋 Data protection policies" },
+            { "value": "training", "label": "🎓 Staff training programs" },
+            { "value": "accessManagement", "label": "👥 Role-based access management" },
+            { "value": "incidentResponse", "label": "🚨 Incident response procedures" },
+            { "value": "backgroundChecks", "label": "✅ Background checks for staff" },
+            { "value": "contractualSafeguards", "label": "📄 Contractual safeguards with processors" }
+          ]
+        },
+        {
+          "id": "dataRetention",
+          "type": "radio",
+          "label": "Do you have documented data retention periods?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes, fully documented" },
+            { "value": "partial", "label": "Partially documented" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "retentionPeriods",
+          "type": "textarea",
+          "label": "Describe your data retention periods and deletion procedures",
+          "condition": {
+            "field": "dataRetention",
+            "value": "yes"
+          },
+          "required": true,
+          "rows": 4
+        },
+        {
+          "id": "breachProcedures",
+          "type": "radio",
+          "label": "Do you have documented data breach procedures?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "inDevelopment", "label": "In development" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "Privacy Governance",
+      "description": "Establish privacy governance framework including DPO, policies, and procedures.",
+      "order": 5,
+      "fields": [
+        {
+          "id": "dpoRequired",
+          "type": "radio",
+          "label": "Are you required to appoint a Data Protection Officer (DPO)?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "unsure", "label": "Unsure" }
+          ]
+        },
+        {
+          "id": "dpoAppointed",
+          "type": "radio",
+          "label": "Have you appointed a DPO?",
+          "condition": {
+            "field": "dpoRequired",
+            "value": "yes"
+          },
+          "required": true,
+          "options": [
+            { "value": "internal", "label": "Yes, internal DPO" },
+            { "value": "external", "label": "Yes, external DPO" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "privacyPolicies",
+          "type": "multiselect",
+          "label": "What privacy documentation do you have in place?",
+          "required": true,
+          "options": [
+            { "value": "privacyNotice", "label": "📄 Privacy notice/policy" },
+            { "value": "cookiePolicy", "label": "🍪 Cookie policy" },
+            { "value": "retentionPolicy", "label": "🗂️ Data retention policy" },
+            { "value": "breachPolicy", "label": "🚨 Data breach policy" },
+            { "value": "staffGuidelines", "label": "👥 Staff data handling guidelines" },
+            { "value": "processorAgreements", "label": "🤝 Data processing agreements" }
+          ]
+        },
+        {
+          "id": "privacyByDesign",
+          "type": "radio",
+          "label": "Do you implement privacy by design in new systems/processes?",
+          "required": true,
+          "options": [
+            { "value": "always", "label": "Always" },
+            { "value": "sometimes", "label": "Sometimes" },
+            { "value": "rarely", "label": "Rarely" },
+            { "value": "never", "label": "Never" }
+          ]
+        },
+        {
+          "id": "dpia",
+          "type": "radio",
+          "label": "Do you conduct Data Protection Impact Assessments (DPIAs) when required?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "unsure", "label": "Unsure when required" }
+          ]
+        },
+        {
+          "id": "recordsOfProcessing",
+          "type": "radio",
+          "label": "Do you maintain records of processing activities (Article 30)?",
+          "required": true,
+          "options": [
+            { "value": "complete", "label": "Yes, comprehensive records" },
+            { "value": "partial", "label": "Partial records" },
+            { "value": "none", "label": "No records" }
+          ]
+        },
+        {
+          "id": "supervisoryAuthority",
+          "type": "text",
+          "label": "Which supervisory authority do you report to?",
+          "helpText": "e.g., ICO (UK), CNIL (France), etc.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "rules": [
+      {
+        "type": "required-fields",
+        "message": "All required fields must be completed"
+      },
+      {
+        "type": "conditional-required",
+        "message": "Conditional fields must be completed when conditions are met"
+      }
+    ]
+  }
+}

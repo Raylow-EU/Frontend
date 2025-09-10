@@ -12,7 +12,9 @@ import Login from "./components/Authentication/Login";
 import Signup from "./components/Authentication/Signup";
 import Dashboard from "./components/Dashboard/Dashboard";
 import DashboardHome from "./components/Pages/DashboardHome";
-import CSRD from "./components/Pages/CSRD";
+import CompliancePage from "./components/Pages/CompliancePage";
+import ComplianceProvider from "./compliance/core/ComplianceProvider";
+import FrameworkSelector from "./components/Pages/FrameworkSelector";
 import Reports from "./components/Pages/Reports";
 import Team from "./components/Pages/Team";
 import Settings from "./components/Pages/Settings";
@@ -155,7 +157,18 @@ const App = () => {
           }
         >
           <Route index element={<DashboardHome />} />
-          <Route path="csrd" element={<CSRD />} />
+          <Route 
+            path="frameworks" 
+            element={<FrameworkSelector mode="management" />} 
+          />
+          <Route 
+            path="compliance/:frameworkId" 
+            element={
+              <ComplianceProvider>
+                <CompliancePage />
+              </ComplianceProvider>
+            } 
+          />
           <Route path="reports" element={<Reports />} />
           <Route path="team" element={<Team />} />
           <Route path="settings" element={<Settings />} />

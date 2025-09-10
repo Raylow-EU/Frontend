@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import {
   collection,
   query,
-  where,
   getDocs,
   doc,
   deleteDoc,
@@ -12,7 +11,8 @@ import {
 import { db } from "../../firebase/config";
 import { FiDownload, FiTrash2, FiSearch, FiPlus } from "react-icons/fi";
 import { toast } from "react-toastify";
-import { addReportToDashboard } from "../../firebase/dashboardService";
+import { getUserFrameworks } from "../../compliance/services/complianceService";
+import { getAvailableFrameworks } from "../../compliance/frameworks/registry";
 import "./Reports.css";
 
 const Reports = () => {
@@ -25,26 +25,47 @@ const Reports = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [entriesPerPage, setEntriesPerPage] = useState(10);
 
-  // Fetch reports from Firestore
+  // Fetch reports from all frameworks
   useEffect(() => {
     const fetchReports = async () => {
       if (!user?.uid) return;
 
       try {
-        const q = query(
-          collection(db, "csrdSubmissions"),
-          where("userId", "==", user.uid)
-        );
+        // Get user's enabled frameworks
+        const userFrameworks = await getUserFrameworks(user.uid);
+        const availableFrameworks = getAvailableFrameworks();
+        const reportsList = [];
 
-        const querySnapshot = await getDocs(q);
-        const reportsList = querySnapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-          date: doc.data().timestamp?.toDate() || new Date(),
-          lastAccessed: doc.data().timestamp?.toDate() || new Date(),
-        }));
+        // Fetch submissions from all user's frameworks
+        for (const userFramework of userFrameworks) {
+          const frameworkConfig = availableFrameworks.find(f => f.id === userFramework.frameworkId);
+          
+          if (frameworkConfig) {
+            const submissionsRef = collection(
+              db, 
+              "users", 
+              user.uid, 
+              "frameworks", 
+              userFramework.frameworkId, 
+              "submissions"
+            );
+            
+            const querySnapshot = await getDocs(submissionsRef);
+            
+            querySnapshot.docs.forEach((doc) => {
+              reportsList.push({
+                id: doc.id,
+                ...doc.data(),
+                frameworkName: frameworkConfig.name,
+                frameworkId: userFramework.frameworkId,
+                date: doc.data().timestamp?.toDate() || new Date(),
+                lastAccessed: doc.data().timestamp?.toDate() || new Date(),
+              });
+            });
+          }
+        }
 
-        console.log("Fetched reports:", reportsList);
+        console.log("Fetched reports from all frameworks:", reportsList);
 
         // Sort by date descending
         reportsList.sort((a, b) => b.date - a.date);
@@ -68,8 +89,9 @@ const Reports = () => {
       console.log("Report data:", report);
 
       // Create text content
-      let textContent = `CSRD REPORT\n\n`;
+      let textContent = `${report.frameworkName.toUpperCase()} REPORT\n\n`;
       textContent += `Report ID: ${report.id}\n`;
+      textContent += `Framework: ${report.frameworkName}\n`;
       textContent += `Created by: ${report.userName || "Unknown"}\n`;
       textContent += `Date: ${report.date.toLocaleDateString()}\n\n`;
 
@@ -99,7 +121,7 @@ const Reports = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `CSRD_Report_${report.id.substring(0, 7)}.txt`;
+      a.download = `${report.frameworkId.toUpperCase()}_Report_${report.id.substring(0, 7)}.txt`;
       document.body.appendChild(a);
       a.click();
 
@@ -137,7 +159,13 @@ const Reports = () => {
     }
 
     try {
-      await deleteDoc(doc(db, "csrdSubmissions", reportId));
+      const reportToDelete = reports.find(r => r.id === reportId);
+      if (!reportToDelete) {
+        toast.error("Report not found");
+        return;
+      }
+
+      await deleteDoc(doc(db, "users", user.uid, "frameworks", reportToDelete.frameworkId, "submissions", reportId));
       setReports(reports.filter((report) => report.id !== reportId));
       setFilteredReports(
         filteredReports.filter((report) => report.id !== reportId)
@@ -194,7 +222,7 @@ const Reports = () => {
 
   return (
     <div className="reports-container">
-      <h1>CSRD Reports</h1>
+      <h1>Compliance Reports</h1>
 
       <div className="reports-header">
         <div className="entries-search">
@@ -225,7 +253,7 @@ const Reports = () => {
 
         <button
           className="add-report-btn"
-          onClick={() => navigate("/dashboard/csrd")}
+          onClick={() => navigate("/dashboard/frameworks")}
         >
           <FiPlus /> Create New Report
         </button>
@@ -243,11 +271,11 @@ const Reports = () => {
               <thead>
                 <tr>
                   <th>Report ID</th>
+                  <th>Framework</th>
                   <th>File Name</th>
                   <th>Created By</th>
                   <th>Date</th>
                   <th>Last Accessed</th>
-                  <th>Reporting Year</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
@@ -262,8 +290,13 @@ const Reports = () => {
                         </span>
                       </td>
                       <td>
+                        <span className={`framework-badge framework-${report.frameworkId}`}>
+                          {report.frameworkName}
+                        </span>
+                      </td>
+                      <td>
                         <div className="file-name">
-                          CSRD{" "}
+                          {report.frameworkId.toUpperCase()} {" "}
                           {report.formData?.materiality?.assessmentMethod ||
                             "Report"}
                         </div>
@@ -271,14 +304,13 @@ const Reports = () => {
                       <td>{report.userName}</td>
                       <td>{formatDate(report.date)}</td>
                       <td>{formatDate(report.lastAccessed)}</td>
-                      <td>{new Date().getFullYear()}</td>
                       <td>
                         <span
                           className={`status-badge ${getStatusClass(
-                            "Submitted"
+                            report.status || "Submitted"
                           )}`}
                         >
-                          Submitted
+                          {report.status || "Submitted"}
                         </span>
                       </td>
                       <td className="action-buttons">
@@ -305,7 +337,7 @@ const Reports = () => {
                       <div className="empty-state">
                         <p>No reports found</p>
                         <p className="empty-state-action">
-                          Create your first CSRD report by clicking the &quot;
+                          Create your first compliance report by clicking the &quot;
                           Create New Report&quot; button above
                         </p>
                       </div>

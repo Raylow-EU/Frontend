@@ -1,0 +1,482 @@
+{
+  "id": "esrs-form",
+  "version": "1.0.0",
+  "sections": [
+    {
+      "id": "general",
+      "title": "General Standards (ESRS 1 & 2)",
+      "description": "Cross-cutting standards applicable to all sustainability topics.",
+      "order": 1,
+      "fields": [
+        {
+          "id": "materialityAssessment",
+          "type": "radio",
+          "label": "Have you conducted a double materiality assessment?",
+          "helpText": "ESRS requires assessment of impact materiality and financial materiality",
+          "required": true,
+          "options": [
+            { "value": "completed", "label": "Completed" },
+            { "value": "inProgress", "label": "In Progress" },
+            { "value": "notStarted", "label": "Not Started" }
+          ]
+        },
+        {
+          "id": "materialTopics",
+          "type": "multiselect",
+          "label": "Which sustainability matters did you identify as material?",
+          "helpText": "Select all material topics identified in your assessment",
+          "required": true,
+          "options": [
+            { "value": "climateChange", "label": "🌡️ Climate change (ESRS E1)" },
+            { "value": "pollution", "label": "🏭 Pollution (ESRS E2)" },
+            { "value": "waterResources", "label": "💧 Water and marine resources (ESRS E3)" },
+            { "value": "biodiversity", "label": "🌱 Biodiversity and ecosystems (ESRS E4)" },
+            { "value": "circularEconomy", "label": "♻️ Resource use and circular economy (ESRS E5)" },
+            { "value": "ownWorkforce", "label": "👥 Own workforce (ESRS S1)" },
+            { "value": "valueChainWorkers", "label": "🤝 Workers in value chain (ESRS S2)" },
+            { "value": "affectedCommunities", "label": "🏘️ Affected communities (ESRS S3)" },
+            { "value": "consumers", "label": "👤 Consumers and end users (ESRS S4)" },
+            { "value": "businessConduct", "label": "⚖️ Business conduct (ESRS G1)" }
+          ]
+        },
+        {
+          "id": "stakeholderEngagement",
+          "type": "textarea",
+          "label": "Describe your stakeholder engagement process",
+          "helpText": "How do you identify and engage with stakeholders on sustainability matters?",
+          "required": true,
+          "rows": 4
+        },
+        {
+          "id": "governanceStructure",
+          "type": "textarea",
+          "label": "Describe your sustainability governance structure",
+          "helpText": "How is sustainability oversight integrated into your governance?",
+          "required": true,
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "id": "environmental",
+      "title": "Environmental Standards (ESRS E1-E5)",
+      "description": "Climate change, pollution, water, biodiversity, and circular economy standards.",
+      "order": 2,
+      "fields": [
+        {
+          "id": "climateTargets",
+          "type": "repeatable-group",
+          "label": "Climate Change Targets (ESRS E1)",
+          "helpText": "Define your climate-related targets and transition plans",
+          "required": true,
+          "fields": [
+            {
+              "id": "targetType",
+              "type": "select",
+              "label": "Target Type",
+              "required": true,
+              "options": [
+                { "value": "absolute", "label": "Absolute emissions reduction" },
+                { "value": "intensity", "label": "Emissions intensity reduction" },
+                { "value": "renewable", "label": "Renewable energy target" },
+                { "value": "other", "label": "Other climate target" }
+              ]
+            },
+            {
+              "id": "targetValue",
+              "type": "number",
+              "label": "Target Value (%)",
+              "required": true
+            },
+            {
+              "id": "baselineYear",
+              "type": "number",
+              "label": "Baseline Year",
+              "required": true,
+              "min": 2000,
+              "max": 2030
+            },
+            {
+              "id": "targetYear",
+              "type": "number",
+              "label": "Target Year",
+              "required": true,
+              "min": 2024,
+              "max": 2050
+            }
+          ]
+        },
+        {
+          "id": "emissionsData",
+          "type": "repeatable-group",
+          "label": "GHG Emissions Data",
+          "helpText": "Report your greenhouse gas emissions by scope",
+          "required": true,
+          "fields": [
+            {
+              "id": "emissionScope",
+              "type": "select",
+              "label": "Emission Scope",
+              "required": true,
+              "options": [
+                { "value": "scope1", "label": "Scope 1 (Direct emissions)" },
+                { "value": "scope2", "label": "Scope 2 (Indirect energy emissions)" },
+                { "value": "scope3", "label": "Scope 3 (Value chain emissions)" }
+              ]
+            },
+            {
+              "id": "emissions",
+              "type": "number",
+              "label": "Emissions (tCO2e)",
+              "required": true,
+              "min": 0
+            },
+            {
+              "id": "calculationMethod",
+              "type": "select",
+              "label": "Calculation Method",
+              "required": true,
+              "options": [
+                { "value": "measured", "label": "Direct measurement" },
+                { "value": "calculated", "label": "Calculated (emission factors)" },
+                { "value": "estimated", "label": "Estimated" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pollutionPrevention",
+          "type": "multiselect",
+          "label": "Pollution Prevention Measures (ESRS E2)",
+          "helpText": "What measures do you have in place to prevent pollution?",
+          "options": [
+            { "value": "airPollution", "label": "🌬️ Air pollution prevention" },
+            { "value": "waterPollution", "label": "💧 Water pollution prevention" },
+            { "value": "soilPollution", "label": "🌱 Soil contamination prevention" },
+            { "value": "noisePollution", "label": "🔊 Noise pollution control" },
+            { "value": "wasteManagement", "label": "♻️ Waste management systems" },
+            { "value": "chemicalManagement", "label": "🧪 Chemical management" }
+          ]
+        },
+        {
+          "id": "waterUsage",
+          "type": "number",
+          "label": "Total water consumption (ESRS E3) - cubic meters",
+          "helpText": "Report your total water consumption in cubic meters",
+          "min": 0
+        },
+        {
+          "id": "biodiversityImpact",
+          "type": "radio",
+          "label": "Do your operations impact biodiversity-sensitive areas? (ESRS E4)",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "unknown", "label": "Unknown" }
+          ]
+        },
+        {
+          "id": "circularPractices",
+          "type": "multiselect",
+          "label": "Circular Economy Practices (ESRS E5)",
+          "helpText": "What circular economy practices do you implement?",
+          "options": [
+            { "value": "designForCircularity", "label": "🎯 Design for circularity" },
+            { "value": "wasteReduction", "label": "📉 Waste reduction" },
+            { "value": "recycling", "label": "♻️ Recycling programs" },
+            { "value": "reuse", "label": "🔄 Reuse initiatives" },
+            { "value": "sharing", "label": "🤝 Sharing economy models" },
+            { "value": "repairability", "label": "🔧 Product repairability" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "title": "Social Standards (ESRS S1-S4)",
+      "description": "Workforce, value chain workers, and affected communities standards.",
+      "order": 3,
+      "fields": [
+        {
+          "id": "workforceMetrics",
+          "type": "repeatable-group",
+          "label": "Own Workforce Metrics (ESRS S1)",
+          "helpText": "Report key metrics about your own workforce",
+          "required": true,
+          "fields": [
+            {
+              "id": "metricType",
+              "type": "select",
+              "label": "Metric Type",
+              "required": true,
+              "options": [
+                { "value": "headcount", "label": "Total headcount" },
+                { "value": "turnover", "label": "Employee turnover rate" },
+                { "value": "diversity", "label": "Diversity metrics" },
+                { "value": "training", "label": "Training hours" },
+                { "value": "safety", "label": "Health and safety metrics" }
+              ]
+            },
+            {
+              "id": "value",
+              "type": "number",
+              "label": "Value",
+              "required": true
+            },
+            {
+              "id": "unit",
+              "type": "text",
+              "label": "Unit (e.g., %, hours, incidents)",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "diversityData",
+          "type": "repeatable-group",
+          "label": "Workforce Diversity Breakdown",
+          "helpText": "Provide diversity statistics for your workforce",
+          "fields": [
+            {
+              "id": "diversityCategory",
+              "type": "select",
+              "label": "Diversity Category",
+              "required": true,
+              "options": [
+                { "value": "gender", "label": "Gender" },
+                { "value": "age", "label": "Age groups" },
+                { "value": "ethnicity", "label": "Ethnic background" },
+                { "value": "disability", "label": "Disability status" },
+                { "value": "seniority", "label": "Management level" }
+              ]
+            },
+            {
+              "id": "percentage",
+              "type": "number",
+              "label": "Percentage (%)",
+              "required": true,
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "description",
+              "type": "text",
+              "label": "Description (e.g., 'Female', 'Under 30', etc.)",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "valueChainDueDiligence",
+          "type": "radio",
+          "label": "Do you conduct human rights due diligence in your value chain? (ESRS S2)",
+          "required": true,
+          "options": [
+            { "value": "comprehensive", "label": "Yes, comprehensive" },
+            { "value": "limited", "label": "Yes, but limited" },
+            { "value": "no", "label": "No" },
+            { "value": "planned", "label": "Planned for implementation" }
+          ]
+        },
+        {
+          "id": "communityEngagement",
+          "type": "textarea",
+          "label": "How do you engage with affected communities? (ESRS S3)",
+          "helpText": "Describe your community engagement processes and grievance mechanisms",
+          "rows": 4
+        },
+        {
+          "id": "consumerSafety",
+          "type": "multiselect",
+          "label": "Consumer and End User Safety Measures (ESRS S4)",
+          "helpText": "What measures do you have for consumer safety?",
+          "options": [
+            { "value": "productSafety", "label": "🛡️ Product safety testing" },
+            { "value": "labeling", "label": "🏷️ Clear labeling and instructions" },
+            { "value": "recalls", "label": "📞 Product recall procedures" },
+            { "value": "customerSupport", "label": "💬 Customer support and complaints" },
+            { "value": "dataProtection", "label": "🔒 Customer data protection" },
+            { "value": "accessibility", "label": "♿ Accessibility features" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "Governance Standards (ESRS G1)",
+      "description": "Business conduct and governance structures.",
+      "order": 4,
+      "fields": [
+        {
+          "id": "businessConduct",
+          "type": "multiselect",
+          "label": "Business Conduct Policies and Procedures",
+          "helpText": "Which business conduct policies do you have in place?",
+          "required": true,
+          "options": [
+            { "value": "codeOfConduct", "label": "📋 Code of conduct" },
+            { "value": "antiCorruption", "label": "🚫 Anti-corruption policy" },
+            { "value": "antibribery", "label": "💰 Anti-bribery policy" },
+            { "value": "competition", "label": "⚖️ Competition law compliance" },
+            { "value": "whistleblowing", "label": "📢 Whistleblowing procedures" },
+            { "value": "conflicts", "label": "⚠️ Conflicts of interest policy" },
+            { "value": "supplierCode", "label": "🤝 Supplier code of conduct" }
+          ]
+        },
+        {
+          "id": "boardComposition",
+          "type": "repeatable-group",
+          "label": "Board Composition",
+          "helpText": "Provide information about your board composition",
+          "required": true,
+          "fields": [
+            {
+              "id": "role",
+              "type": "select",
+              "label": "Board Role",
+              "required": true,
+              "options": [
+                { "value": "chair", "label": "Chair" },
+                { "value": "ceo", "label": "CEO" },
+                { "value": "independent", "label": "Independent Director" },
+                { "value": "executive", "label": "Executive Director" },
+                { "value": "other", "label": "Other" }
+              ]
+            },
+            {
+              "id": "diversity",
+              "type": "select",
+              "label": "Diversity Attribute",
+              "options": [
+                { "value": "gender", "label": "Gender" },
+                { "value": "age", "label": "Age group" },
+                { "value": "expertise", "label": "Area of expertise" },
+                { "value": "independence", "label": "Independence status" }
+              ]
+            },
+            {
+              "id": "value",
+              "type": "text",
+              "label": "Value",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "riskManagement",
+          "type": "textarea",
+          "label": "Describe your sustainability risk management processes",
+          "helpText": "How do you identify, assess, and manage sustainability-related risks?",
+          "required": true,
+          "rows": 4
+        },
+        {
+          "id": "executiveCompensation",
+          "type": "radio",
+          "label": "Is executive compensation linked to sustainability performance?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "planned", "label": "Planned for future" }
+          ]
+        },
+        {
+          "id": "transparencyMeasures",
+          "type": "multiselect",
+          "label": "Transparency and Accountability Measures",
+          "helpText": "What measures do you have for transparency and accountability?",
+          "options": [
+            { "value": "publicReporting", "label": "📊 Public sustainability reporting" },
+            { "value": "thirdPartyVerification", "label": "✅ Third-party verification" },
+            { "value": "stakeholderDialogue", "label": "💬 Regular stakeholder dialogue" },
+            { "value": "grievanceMechanisms", "label": "📝 Grievance mechanisms" },
+            { "value": "performanceTracking", "label": "📈 Performance tracking systems" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "title": "Integration & Assurance",
+      "description": "Integrate all standards and prepare for external assurance.",
+      "order": 5,
+      "fields": [
+        {
+          "id": "integrationApproach",
+          "type": "textarea",
+          "label": "Describe how you integrate sustainability information across your organization",
+          "helpText": "How do you ensure consistency and connectivity across different sustainability topics?",
+          "required": true,
+          "rows": 4
+        },
+        {
+          "id": "assuranceProvider",
+          "type": "text",
+          "label": "Who will provide external assurance for your sustainability report?",
+          "helpText": "Name of the auditing firm or assurance provider",
+          "required": true
+        },
+        {
+          "id": "assuranceLevel",
+          "type": "select",
+          "label": "What level of assurance will be provided?",
+          "required": true,
+          "options": [
+            { "value": "limited", "label": "Limited assurance" },
+            { "value": "reasonable", "label": "Reasonable assurance" },
+            { "value": "mixed", "label": "Mixed (limited and reasonable)" },
+            { "value": "undecided", "label": "Not yet decided" }
+          ]
+        },
+        {
+          "id": "reportValidation",
+          "type": "multiselect",
+          "label": "How will you validate your sustainability report?",
+          "helpText": "Select validation methods you will use",
+          "required": true,
+          "options": [
+            { "value": "internalReview", "label": "📋 Internal review process" },
+            { "value": "externalAssurance", "label": "✅ External assurance" },
+            { "value": "stakeholderFeedback", "label": "💬 Stakeholder feedback" },
+            { "value": "benchmarking", "label": "📊 Benchmarking against peers" },
+            { "value": "expertReview", "label": "🎓 Independent expert review" }
+          ]
+        },
+        {
+          "id": "digitalReporting",
+          "type": "radio",
+          "label": "Will you use digital/XBRL reporting format?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes, fully digital" },
+            { "value": "partial", "label": "Partial digital reporting" },
+            { "value": "no", "label": "Traditional format only" },
+            { "value": "evaluating", "label": "Currently evaluating" }
+          ]
+        },
+        {
+          "id": "improvementPlan",
+          "type": "textarea",
+          "label": "Describe your continuous improvement plan for sustainability reporting",
+          "helpText": "How will you improve your sustainability performance and reporting over time?",
+          "required": true,
+          "rows": 4
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "rules": [
+      {
+        "type": "required-fields",
+        "message": "All required fields must be completed"
+      },
+      {
+        "type": "materiality-alignment",
+        "rule": "Selected targets and metrics must align with identified material topics",
+        "message": "Targets and metrics should focus on your material sustainability topics"
+      }
+    ]
+  }
+}

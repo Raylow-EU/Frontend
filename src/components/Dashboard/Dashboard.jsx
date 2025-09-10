@@ -82,11 +82,11 @@ const Dashboard = () => {
             <FaHome /> {!collapsed && "Home"}
           </Link>
           <Link
-            to="/dashboard/csrd"
-            className={location.pathname === "/dashboard/csrd" ? "active" : ""}
-            title="CSRD"
+            to="/dashboard/frameworks"
+            className={location.pathname.includes("/dashboard/compliance") || location.pathname.includes("/dashboard/frameworks") ? "active" : ""}
+            title="Compliance Frameworks"
           >
-            <FaCubes /> {!collapsed && "CSRD"}
+            <FaCubes /> {!collapsed && "Compliance"}
           </Link>
           <Link
             to="/dashboard/reports"

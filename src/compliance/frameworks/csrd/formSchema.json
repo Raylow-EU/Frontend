@@ -1,0 +1,443 @@
+{
+  "id": "csrd-form",
+  "version": "1.0.0",
+  "sections": [
+    {
+      "id": "materiality",
+      "title": "Materiality Assessment",
+      "description": "Double Materiality: impacts on people & planet, and financial impacts on your company.",
+      "order": 1,
+      "fields": [
+        {
+          "id": "impactTopics",
+          "type": "multiselect",
+          "label": "Which sustainability topics does your company have an impact on?",
+          "helpText": "Select all applicable topics such as Climate change, Water use, Labour practices, Biodiversity, etc.",
+          "required": true,
+          "options": [
+            { "value": "climateChange", "label": "🌡️ Climate Change" },
+            { "value": "waterUse", "label": "💧 Water Use" },
+            { "value": "labourPractices", "label": "👥 Labour Practices" },
+            { "value": "biodiversity", "label": "🌱 Biodiversity" },
+            { "value": "wasteManagement", "label": "♻️ Waste Management" },
+            { "value": "energyConsumption", "label": "⚡ Energy Consumption" },
+            { "value": "supplyChain", "label": "🔗 Supply Chain" },
+            { "value": "humanRights", "label": "✊ Human Rights" }
+          ]
+        },
+        {
+          "id": "financialImpactTopics", 
+          "type": "multiselect",
+          "label": "Which of those topics can have a material financial impact on your company?",
+          "required": true,
+          "dependsOn": "impactTopics",
+          "options": [
+            { "value": "climateChange", "label": "🌡️ Climate Change" },
+            { "value": "waterUse", "label": "💧 Water Use" },
+            { "value": "labourPractices", "label": "👥 Labour Practices" },
+            { "value": "biodiversity", "label": "🌱 Biodiversity" },
+            { "value": "wasteManagement", "label": "♻️ Waste Management" },
+            { "value": "energyConsumption", "label": "⚡ Energy Consumption" },
+            { "value": "supplyChain", "label": "🔗 Supply Chain" },
+            { "value": "humanRights", "label": "✊ Human Rights" }
+          ]
+        },
+        {
+          "id": "impactSeverity",
+          "type": "rating",
+          "label": "Rate the severity of your company's impact",
+          "helpText": "Use the scale: 1 (low impact) to 5 (high impact)",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "labels": {
+            "1": "(Low)",
+            "5": "(High)"
+          }
+        },
+        {
+          "id": "impactLikelihood",
+          "type": "rating", 
+          "label": "Rate the likelihood of that impact occurring",
+          "helpText": "Use the scale: 1 (unlikely) to 5 (very likely)",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "labels": {
+            "1": "(Unlikely)",
+            "5": "(Very Likely)"
+          }
+        },
+        {
+          "id": "materialTopics",
+          "type": "multiselect",
+          "label": "Which topics do you consider material and should be included in your report?",
+          "required": true,
+          "dependsOn": ["impactTopics", "financialImpactTopics"],
+          "options": [
+            { "value": "climateChange", "label": "🌡️ Climate Change" },
+            { "value": "waterUse", "label": "💧 Water Use" },
+            { "value": "labourPractices", "label": "👥 Labour Practices" },
+            { "value": "biodiversity", "label": "🌱 Biodiversity" },
+            { "value": "wasteManagement", "label": "♻️ Waste Management" },
+            { "value": "energyConsumption", "label": "⚡ Energy Consumption" },
+            { "value": "supplyChain", "label": "🔗 Supply Chain" },
+            { "value": "humanRights", "label": "✊ Human Rights" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stakeholder",
+      "title": "Stakeholder Engagement", 
+      "description": "Document how your organization engages with various stakeholders on sustainability matters.",
+      "order": 2,
+      "fields": [
+        {
+          "id": "engagedGroups",
+          "type": "multiselect",
+          "label": "Which stakeholder groups do you engage for sustainability input?",
+          "helpText": "Select all applicable groups such as Employees, Suppliers, Local communities, NGOs, Investors",
+          "required": true,
+          "options": [
+            { "value": "employees", "label": "👥 Employees" },
+            { "value": "suppliers", "label": "🏭 Suppliers" },
+            { "value": "localCommunities", "label": "🏘️ Local Communities" },
+            { "value": "ngos", "label": "🌍 NGOs" },
+            { "value": "investors", "label": "💰 Investors" },
+            { "value": "customers", "label": "👤 Customers" },
+            { "value": "regulators", "label": "⚖️ Regulators" }
+          ]
+        },
+        {
+          "id": "engagementMethods",
+          "type": "multiselect", 
+          "label": "What engagement methods do you use?",
+          "helpText": "Select methods such as Surveys, Workshops, Interviews, Town halls, Whistle-blowing line",
+          "required": true,
+          "options": [
+            { "value": "surveys", "label": "📊 Surveys" },
+            { "value": "workshops", "label": "🛠️ Workshops" },
+            { "value": "interviews", "label": "🎤 Interviews" },
+            { "value": "townHalls", "label": "🏛️ Town Halls" },
+            { "value": "whistleBlowing", "label": "📢 Whistle-blowing Line" },
+            { "value": "digitalPlatforms", "label": "💻 Digital Platforms" },
+            { "value": "focusGroups", "label": "👥 Focus Groups" }
+          ]
+        },
+        {
+          "id": "engagementFrequency",
+          "type": "select",
+          "label": "How frequently do you engage each stakeholder group?",
+          "required": true,
+          "options": [
+            { "value": "monthly", "label": "Monthly" },
+            { "value": "quarterly", "label": "Quarterly" },
+            { "value": "annually", "label": "Annually" },
+            { "value": "adHoc", "label": "Ad-hoc" }
+          ]
+        },
+        {
+          "id": "whistleBlowing",
+          "type": "radio",
+          "label": "Do you have an anonymous feedback/whistle-blowing mechanism?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "stakeholderInputTracking",
+          "type": "textarea",
+          "label": "Briefly describe how you record, track and follow up on stakeholder input",
+          "required": true,
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "Governance & Oversight",
+      "description": "Detail your organization's governance structure for sustainability issues.",
+      "order": 3,
+      "fields": [
+        {
+          "id": "responsiblePerson",
+          "type": "text",
+          "label": "Who in your organisation is ultimately responsible for CSRD governance? (Name / Role)",
+          "required": true
+        },
+        {
+          "id": "governingBody",
+          "type": "select",
+          "label": "Which governing body oversees sustainability reporting?",
+          "required": true,
+          "options": [
+            { "value": "board", "label": "Board" },
+            { "value": "esgCommittee", "label": "ESG Committee" },
+            { "value": "auditCommittee", "label": "Audit Committee" },
+            { "value": "other", "label": "Other" }
+          ]
+        },
+        {
+          "id": "meetingFrequency",
+          "type": "select",
+          "label": "How often does this body meet to review sustainability performance?",
+          "required": true,
+          "options": [
+            { "value": "monthly", "label": "Monthly" },
+            { "value": "quarterly", "label": "Quarterly" },
+            { "value": "annually", "label": "Annually" }
+          ]
+        },
+        {
+          "id": "documentedPolicies",
+          "type": "radio",
+          "label": "Do you have documented policies or charters governing sustainability data quality and process?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "orgChart",
+          "type": "file",
+          "label": "Please upload or link your organisational chart or governance policy",
+          "accept": ".pdf,.doc,.docx,.png,.jpg,.jpeg"
+        },
+        {
+          "id": "orgChartUrl",
+          "type": "url",
+          "label": "Or enter URL",
+          "placeholder": "https://example.com/org-chart"
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "title": "Target & Actions", 
+      "description": "Set specific, measurable sustainability targets and track your progress.",
+      "order": 4,
+      "fields": [
+        {
+          "id": "targets",
+          "type": "repeatable-group",
+          "label": "For each material topic, please define your target",
+          "helpText": "Define what, baseline, target value, and deadline",
+          "required": true,
+          "fields": [
+            {
+              "id": "targetDescription",
+              "type": "text",
+              "label": "Target description",
+              "required": true
+            },
+            {
+              "id": "baselineValue",
+              "type": "number",
+              "label": "Baseline value",
+              "required": true
+            },
+            {
+              "id": "baselineYear",
+              "type": "date",
+              "label": "Baseline year",
+              "required": true
+            },
+            {
+              "id": "targetValue",
+              "type": "number",
+              "label": "Target value",
+              "required": true
+            },
+            {
+              "id": "targetYear",
+              "type": "date",
+              "label": "Target year",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "milestones",
+          "type": "repeatable",
+          "label": "What milestones or interim dates have you set?",
+          "fieldType": "date"
+        },
+        {
+          "id": "actions",
+          "type": "repeatable-group",
+          "label": "List the actions you'll take to reach each target",
+          "fields": [
+            {
+              "id": "actionDescription",
+              "type": "text",
+              "label": "Action description",
+              "required": true
+            },
+            {
+              "id": "linkedTarget",
+              "type": "select",
+              "label": "Linked target",
+              "dependsOn": "targets",
+              "options": "dynamic"
+            },
+            {
+              "id": "actionOwner",
+              "type": "text", 
+              "label": "Owner",
+              "required": true
+            },
+            {
+              "id": "dueDate",
+              "type": "date",
+              "label": "Due date",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "updateTargets",
+          "type": "radio",
+          "label": "Do you update or revise targets/actions over time?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "updateComments",
+          "type": "textarea",
+          "label": "Optional comments",
+          "placeholder": "Describe your update process..."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data & Reporting",
+      "description": "Specify your reporting frameworks and data collection methodologies.", 
+      "order": 5,
+      "fields": [
+        {
+          "id": "trackedMetrics",
+          "type": "multiselect",
+          "label": "Which metrics/KPIs do you currently track for each target?",
+          "required": true,
+          "options": [
+            { "value": "co2Emissions", "label": "CO2 Emissions" },
+            { "value": "energyConsumption", "label": "Energy Consumption" },
+            { "value": "waterUsage", "label": "Water Usage" },
+            { "value": "wasteGeneration", "label": "Waste Generation" },
+            { "value": "employeeTurnover", "label": "Employee Turnover" },
+            { "value": "supplierDiversity", "label": "Supplier Diversity" },
+            { "value": "boardDiversity", "label": "Board Diversity" },
+            { "value": "trainingHours", "label": "Training Hours" }
+          ]
+        },
+        {
+          "id": "dataSource",
+          "type": "text",
+          "label": "For each metric, what is the data source?",
+          "helpText": "e.g. ERP system, Manual survey, Third-party provider",
+          "required": true
+        },
+        {
+          "id": "collectionFrequency",
+          "type": "select",
+          "label": "How often is each metric collected?",
+          "required": true,
+          "options": [
+            { "value": "daily", "label": "Daily" },
+            { "value": "monthly", "label": "Monthly" },
+            { "value": "quarterly", "label": "Quarterly" },
+            { "value": "annually", "label": "Annually" }
+          ]
+        },
+        {
+          "id": "dataQuality",
+          "type": "select",
+          "label": "How would you rate the quality of each data source?",
+          "required": true,
+          "options": [
+            { "value": "poor", "label": "Poor" },
+            { "value": "fair", "label": "Fair" },
+            { "value": "good", "label": "Good" },
+            { "value": "excellent", "label": "Excellent" }
+          ]
+        },
+        {
+          "id": "dataGaps",
+          "type": "radio",
+          "label": "Do you have any data gaps preventing you from tracking progress?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "dataGapsDescription",
+          "type": "textarea",
+          "label": "Describe data gaps",
+          "condition": {
+            "field": "dataGaps",
+            "value": "yes"
+          }
+        },
+        {
+          "id": "auditTrail",
+          "type": "radio",
+          "label": "Do you maintain an audit trail for your data?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "id": "auditTrailDescription",
+          "type": "textarea",
+          "label": "Describe audit trail",
+          "condition": {
+            "field": "auditTrail",
+            "value": "yes"
+          }
+        },
+        {
+          "id": "reportFormat",
+          "type": "select",
+          "label": "In what format should your final CSRD report be exported?",
+          "required": true,
+          "options": [
+            { "value": "pdf", "label": "PDF" },
+            { "value": "excel", "label": "Excel" },
+            { "value": "xbrl", "label": "XBRL" }
+          ]
+        },
+        {
+          "id": "reportOwner",
+          "type": "text",
+          "label": "Who is responsible for preparing and submitting the report?",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "rules": [
+      {
+        "type": "required-fields",
+        "message": "All required fields must be completed"
+      },
+      {
+        "type": "cross-field",
+        "rule": "materialTopics must be subset of impactTopics",
+        "message": "Material topics must be selected from your impact topics"
+      }
+    ]
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "id": "sox-form",
+  "version": "1.0.0",
+  "sections": [
+    {
+      "id": "section302",
+      "title": "Section 302 - CEO/CFO Certifications",
+      "description": "Corporate responsibility for financial reports and quarterly/annual CEO and CFO certifications.",
+      "order": 1,
+      "fields": [
+        {
+          "id": "certificationProcess",
+          "type": "radio",
+          "label": "Do you have a formal certification process for CEO and CFO?",
+          "helpText": "Section 302 requires CEO and CFO to certify the accuracy of financial statements",
+          "required": true,
+          "options": [
+            { "value": "implemented", "label": "Fully implemented" },
+            { "value": "inProgress", "label": "In progress" },
+            { "value": "notStarted", "label": "Not started" }
+          ]
+        },
+        {
+          "id": "quarterlyReview",
+          "type": "multiselect",
+          "label": "What elements are included in your quarterly certification review?",
+          "helpText": "Select all components of your quarterly review process",
+          "required": true,
+          "options": [
+            { "value": "financialStatements", "label": "📊 Financial statements review" },
+            { "value": "internalControls", "label": "🔧 Internal controls assessment" },
+            { "value": "materialChanges", "label": "📋 Material changes evaluation" },
+            { "value": "disclosureControls", "label": "📝 Disclosure controls testing" },
+            { "value": "fraudAssessment", "label": "🚨 Fraud risk assessment" },
+            { "value": "managementDiscussion", "label": "💬 Management discussion review" }
+          ]
+        },
+        {
+          "id": "certificationTimeline",
+          "type": "select",
+          "label": "How far in advance of filing do you complete certifications?",
+          "required": true,
+          "options": [
+            { "value": "1week", "label": "1 week before filing" },
+            { "value": "2weeks", "label": "2 weeks before filing" },
+            { "value": "3weeks", "label": "3 weeks before filing" },
+            { "value": "1month", "label": "1 month before filing" }
+          ]
+        },
+        {
+          "id": "certificationDocumentation",
+          "type": "textarea",
+          "label": "Describe your certification documentation process",
+          "helpText": "How do you document the certification process and supporting evidence?",
+          "required": true,
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "id": "section401",
+      "title": "Section 401 - Enhanced Financial Disclosures",
+      "description": "Enhanced financial disclosure requirements and off-balance-sheet transactions.",
+      "order": 2,
+      "fields": [
+        {
+          "id": "financialDisclosures",
+          "type": "multiselect",
+          "label": "Which enhanced disclosures do you provide?",
+          "helpText": "Section 401 requires enhanced financial disclosures",
+          "required": true,
+          "options": [
+            { "value": "offBalanceSheet", "label": "💼 Off-balance sheet arrangements" },
+            { "value": "proFormaInfo", "label": "📈 Pro forma financial information" },
+            { "value": "materialContracts", "label": "📄 Material contracts and agreements" },
+            { "value": "relatedPartyTransactions", "label": "🤝 Related party transactions" },
+            { "value": "criticalAccounting", "label": "🧮 Critical accounting policies" },
+            { "value": "subsequentEvents", "label": "⏭️ Subsequent events" }
+          ]
+        },
+        {
+          "id": "offBalanceSheet",
+          "type": "repeatable-group",
+          "label": "Off-Balance Sheet Arrangements",
+          "helpText": "Document your off-balance sheet arrangements",
+          "fields": [
+            {
+              "id": "arrangementType",
+              "type": "select",
+              "label": "Type of Arrangement",
+              "required": true,
+              "options": [
+                { "value": "operatingLeases", "label": "Operating leases" },
+                { "value": "guarantees", "label": "Guarantees" },
+                { "value": "specialPurpose", "label": "Special purpose entities" },
+                { "value": "derivatives", "label": "Derivative instruments" },
+                { "value": "other", "label": "Other arrangements" }
+              ]
+            },
+            {
+              "id": "financialImpact",
+              "type": "number",
+              "label": "Financial Impact ($)",
+              "required": true,
+              "min": 0
+            },
+            {
+              "id": "riskAssessment",
+              "type": "select",
+              "label": "Risk Level",
+              "required": true,
+              "options": [
+                { "value": "low", "label": "Low risk" },
+                { "value": "medium", "label": "Medium risk" },
+                { "value": "high", "label": "High risk" }
+              ]
+            },
+            {
+              "id": "description",
+              "type": "textarea",
+              "label": "Description",
+              "required": true,
+              "rows": 3
+            }
+          ]
+        },
+        {
+          "id": "proFormaCompliance",
+          "type": "radio",
+          "label": "Do you comply with pro forma disclosure requirements?",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes, fully compliant" },
+            { "value": "partial", "label": "Partially compliant" },
+            { "value": "no", "label": "Not compliant" },
+            { "value": "notApplicable", "label": "Not applicable" }
+          ]
+        },
+        {
+          "id": "disclosureReviewProcess",
+          "type": "textarea",
+          "label": "Describe your disclosure review and approval process",
+          "helpText": "How do you review and approve financial disclosures?",
+          "required": true,
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "id": "section404",
+      "title": "Section 404 - Internal Controls",
+      "description": "Management assessment of internal controls over financial reporting (ICFR).",
+      "order": 3,
+      "fields": [
+        {
+          "id": "icfrFramework",
+          "type": "select",
+          "label": "Which framework do you use for ICFR assessment?",
+          "required": true,
+          "options": [
+            { "value": "coso2013", "label": "COSO 2013 Framework" },
+            { "value": "coso1992", "label": "COSO 1992 Framework" },
+            { "value": "other", "label": "Other framework" }
+          ]
+        },
+        {
+          "id": "icfrAssessment",
+          "type": "radio",
+          "label": "Have you completed your annual ICFR assessment?",
+          "required": true,
+          "options": [
+            { "value": "completed", "label": "Completed" },
+            { "value": "inProgress", "label": "In progress" },
+            { "value": "notStarted", "label": "Not started" }
+          ]
+        },
+        {
+          "id": "controlTesting",
+          "type": "repeatable-group",
+          "label": "Control Testing Results",
+          "helpText": "Document your key control testing results",
+          "required": true,
+          "fields": [
+            {
+              "id": "processArea",
+              "type": "select",
+              "label": "Process Area",
+              "required": true,
+              "options": [
+                { "value": "revenue", "label": "Revenue recognition" },
+                { "value": "expenses", "label": "Expense recognition" },
+                { "value": "inventory", "label": "Inventory management" },
+                { "value": "cashManagement", "label": "Cash management" },
+                { "value": "financialReporting", "label": "Financial reporting" },
+                { "value": "itGeneral", "label": "IT general controls" }
+              ]
+            },
+            {
+              "id": "controlEffectiveness",
+              "type": "select",
+              "label": "Control Effectiveness",
+              "required": true,
+              "options": [
+                { "value": "effective", "label": "Effective" },
+                { "value": "ineffective", "label": "Ineffective" },
+                { "value": "deficient", "label": "Deficient" }
+              ]
+            },
+            {
+              "id": "testingFrequency",
+              "type": "select",
+              "label": "Testing Frequency",
+              "required": true,
+              "options": [
+                { "value": "monthly", "label": "Monthly" },
+                { "value": "quarterly", "label": "Quarterly" },
+                { "value": "annually", "label": "Annually" },
+                { "value": "ongoing", "label": "Ongoing" }
+              ]
+            },
+            {
+              "id": "deficiencyDescription",
+              "type": "textarea",
+              "label": "Deficiency Description (if any)",
+              "rows": 3
+            }
+          ]
+        },
+        {
+          "id": "materialWeaknesses",
+          "type": "number",
+          "label": "Number of identified material weaknesses",
+          "required": true,
+          "min": 0
+        },
+        {
+          "id": "significantDeficiencies",
+          "type": "number",
+          "label": "Number of significant deficiencies",
+          "required": true,
+          "min": 0
+        },
+        {
+          "id": "remediationPlan",
+          "type": "textarea",
+          "label": "Describe your remediation plan for any identified deficiencies",
+          "helpText": "How are you addressing identified control deficiencies?",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "id": "section409",
+      "title": "Section 409 - Real-time Disclosures",
+      "description": "Real-time disclosure of material changes in financial condition or operations.",
+      "order": 4,
+      "fields": [
+        {
+          "id": "disclosureProcedures",
+          "type": "radio",
+          "label": "Do you have procedures for timely disclosure of material events?",
+          "required": true,
+          "options": [
+            { "value": "comprehensive", "label": "Comprehensive procedures" },
+            { "value": "basic", "label": "Basic procedures" },
+            { "value": "informal", "label": "Informal process" },
+            { "value": "none", "label": "No formal procedures" }
+          ]
+        },
+        {
+          "id": "materialEventTypes",
+          "type": "multiselect",
+          "label": "What types of material events do you monitor for disclosure?",
+          "helpText": "Select all event types you actively monitor",
+          "required": true,
+          "options": [
+            { "value": "acquisitions", "label": "🏢 Acquisitions and dispositions" },
+            { "value": "contracts", "label": "📄 Material agreements" },
+            { "value": "legalProceedings", "label": "⚖️ Legal proceedings" },
+            { "value": "financingArrangements", "label": "💰 Financing arrangements" },
+            { "value": "executiveChanges", "label": "👔 Executive officer changes" },
+            { "value": "accountingChanges", "label": "📊 Accounting changes" },
+            { "value": "bankruptcy", "label": "🏦 Bankruptcy or receivership" },
+            { "value": "otherMaterial", "label": "📋 Other material events" }
+          ]
+        },
+        {
+          "id": "timelinessControls",
+          "type": "select",
+          "label": "What is your target timeframe for material event disclosure?",
+          "required": true,
+          "options": [
+            { "value": "immediately", "label": "Immediately upon occurrence" },
+            { "value": "24hours", "label": "Within 24 hours" },
+            { "value": "48hours", "label": "Within 48 hours" },
+            { "value": "4days", "label": "Within 4 business days (SEC requirement)" }
+          ]
+        },
+        {
+          "id": "disclosureReviewTeam",
+          "type": "multiselect",
+          "label": "Who is involved in the disclosure review process?",
+          "required": true,
+          "options": [
+            { "value": "ceo", "label": "👑 CEO" },
+            { "value": "cfo", "label": "💼 CFO" },
+            { "value": "generalCounsel", "label": "⚖️ General Counsel" },
+            { "value": "controller", "label": "🧮 Controller" },
+            { "value": "externalCounsel", "label": "👨‍💼 External Legal Counsel" },
+            { "value": "boardCommittee", "label": "🏛️ Board Committee" }
+          ]
+        },
+        {
+          "id": "8kFilingProcess",
+          "type": "textarea",
+          "label": "Describe your 8-K filing process",
+          "helpText": "How do you prepare and file Form 8-K for material events?",
+          "required": true,
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "id": "compliance",
+      "title": "Ongoing Compliance",
+      "description": "Establish ongoing compliance monitoring and annual assessment procedures.",
+      "order": 5,
+      "fields": [
+        {
+          "id": "monitoringProcess",
+          "type": "multiselect",
+          "label": "What ongoing monitoring activities do you perform?",
+          "helpText": "Select all ongoing compliance monitoring activities",
+          "required": true,
+          "options": [
+            { "value": "monthlyReview", "label": "📅 Monthly compliance reviews" },
+            { "value": "quarterlyTesting", "label": "🔄 Quarterly control testing" },
+            { "value": "continuousMonitoring", "label": "👁️ Continuous monitoring systems" },
+            { "value": "managementReporting", "label": "📊 Management reporting" },
+            { "value": "auditCommitteeReporting", "label": "🏛️ Audit committee reporting" },
+            { "value": "externalAuditorCoordination", "label": "🤝 External auditor coordination" }
+          ]
+        },
+        {
+          "id": "annualAssessment",
+          "type": "radio",
+          "label": "Do you perform an annual SOX compliance assessment?",
+          "required": true,
+          "options": [
+            { "value": "comprehensive", "label": "Yes, comprehensive annual assessment" },
+            { "value": "basic", "label": "Yes, basic annual review" },
+            { "value": "no", "label": "No formal annual assessment" }
+          ]
+        },
+        {
+          "id": "trainingProgram",
+          "type": "multiselect",
+          "label": "What SOX training do you provide?",
+          "helpText": "Select all training programs you offer",
+          "options": [
+            { "value": "generalSox", "label": "📚 General SOX awareness" },
+            { "value": "controlOwnerTraining", "label": "🎯 Control owner training" },
+            { "value": "managementTraining", "label": "👔 Management training" },
+            { "value": "boardTraining", "label": "🏛️ Board and audit committee training" },
+            { "value": "newEmployeeTraining", "label": "🆕 New employee SOX training" },
+            { "value": "annualRefresher", "label": "🔄 Annual refresher training" }
+          ]
+        },
+        {
+          "id": "technologyTools",
+          "type": "multiselect",
+          "label": "What technology tools do you use for SOX compliance?",
+          "helpText": "Select all technology solutions you use",
+          "options": [
+            { "value": "grcPlatform", "label": "🖥️ GRC (Governance, Risk, Compliance) platform" },
+            { "value": "controlTesting", "label": "🔧 Control testing software" },
+            { "value": "documentManagement", "label": "📁 Document management system" },
+            { "value": "workflowAutomation", "label": "⚡ Workflow automation" },
+            { "value": "dataAnalytics", "label": "📊 Data analytics tools" },
+            { "value": "auditManagement", "label": "👨‍💼 Audit management software" }
+          ]
+        },
+        {
+          "id": "improvementPlan",
+          "type": "textarea",
+          "label": "Describe your plan for continuous improvement of SOX compliance",
+          "helpText": "How will you enhance your SOX compliance program over time?",
+          "required": true,
+          "rows": 4
+        },
+        {
+          "id": "costManagement",
+          "type": "textarea",
+          "label": "How do you manage and optimize SOX compliance costs?",
+          "helpText": "Describe your approach to cost-effective SOX compliance",
+          "rows": 3
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "rules": [
+      {
+        "type": "required-fields",
+        "message": "All required fields must be completed"
+      },
+      {
+        "type": "certification-alignment",
+        "rule": "Certification processes must align with SEC requirements",
+        "message": "Certification processes should meet SEC timing and content requirements"
+      }
+    ]
+  }
+}
